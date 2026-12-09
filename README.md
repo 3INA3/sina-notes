@@ -1,131 +1,74 @@
 <div align="center">
 
-<!-- Waving Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8A2BE2,50:00D8FF,100:FF00AA&height=180&section=header&text=Sina%20Notes&fontSize=48&fontAlignY=42&animation=twinkling&fontColor=ffffff" width="100%"/>
+<!-- Header Banner -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E1B4B,50:4F46E5,100:06B6D4&height=170&section=header&text=Sina%20Notes&fontSize=44&fontAlignY=40&fontColor=ffffff&desc=Academic%20Resources%20%7C%20Lecture%20Notes%20%7C%20Interactive%20Guides&descAlignY=62&descAlign=50" width="100%" alt="Sina Notes Banner"/>
 
 <br/>
 
-<!-- Pixel Art Coding Room -->
-<img src="https://user-images.githubusercontent.com/74038190/225813708-98b745f2-7d22-48cf-9150-083f1b00d6c9.gif" width="100%"/>
+<img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=780&lines=Computer+Workshop+%7C+%DA%A9%D8%A7%D8%B1%DA%AF%D8%A7%D9%87+%DA%A9%D8%A7%D9%85%D9%BE%DB%8C%D9%88%D8%AA%D8%B1;Data+Structures+with+Python+%7C+%D8%B3%D8%A7%D8%AE%D8%AA%D9%85%D8%A7%D9%86+%D8%AF%D8%A7%D8%AF%D9%87;Digital+Logic+Circuits+%7C+%D9%85%D8%AF%D8%A7%D8%B1%D9%87%D8%A7%DB%8C+%D9%85%D9%86%D8%B7%D9%82%DB%8C;By+Sina+Shojaeian+(3INA3)" alt="Typing SVG" />
 
 <br/><br/>
 
-<!-- Typing Animation -->
-<img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=700&size=28&duration=2800&pause=900&color=8A2BE2,00D8FF,FF00AA,43C6AC&center=true&vCenter=true&width=800&lines=📚+Academic+Resources+%26+Lecture+Notes;💻+Computer+Workshop;📊+Data+Structures+with+Python;⚡+Digital+Logic+Circuits;🎓+From+Beginner+to+Advanced" alt="Typing SVG" />
+[![Hub](https://img.shields.io/badge/Repository-sina--notes-4F46E5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/3INA3/sina-notes)
+[![Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Notes-0EA5E9?style=for-the-badge&logo=githubpages&logoColor=white)](https://3ina3.github.io/sina-notes/)
+[![Instructor](https://img.shields.io/badge/Author-Sina%20Shojaeian-10B981?style=for-the-badge)]()
 
 </div>
 
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%"/>
+---
 
-<br>
+## 📌 درباره این مخزن | About This Repository
 
-## 📌 About This Repository
+این مخزن، مرکز اصلی جزوات درسی، کتابچه‌های آموزشی و منابع کلاس‌های **سینا شجاعیان (`3INA3`)** است. تمام مطالب با هدف یادگیری منظم، قدم‌به‌قدم و کاربردی گردآوری و منتشر شده‌اند.
 
-<div align="center">
+---
 
-این ریپازیتوری مرکز جزوات و منابع آموزشی کلاس‌های من است.  
-تمام فایل‌ها به صورت منظم و با استاندارد آموزشی تهیه شده‌اند.
+## 💻 کارگاه کامپیوتر | Computer Workshop
 
-**Official source only · © 2026 Sina Shojaeian (3INA3) · All Rights Reserved**
-
-</div>
-
-<br>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%"/>
-
-<br>
-
-## 💻 Computer Workshop (کارگاه کامپیوتر)
-
-<div align="center">
-
-کتابچه و جزوه آموزشی درس کارگاه کامپیوتر شامل مفاهیم پایه، راهنمای آزمایشگاه و تکالیف عملی.
-
-</div>
-
-<br>
+کتابچه و جزوه آموزشی درس **کارگاه کامپیوتر** شامل مفاهیم پایه، مبانی سیستم‌عامل، راهنمای آزمایشگاه و تکالیف عملی در دو نسخه ویندوز و مک.
 
 | Title / Module | Description | Access |
-| --- | --- | --- |
-| 📖 **جزوه جامع کارگاه کامپیوتر (ویندوز)** | آموزش کاربردی مفاهیم اولیه، مبانی سیستم‌عامل و ابزارها | [🌐 Live Demo](https://3ina3.github.io/sina-notes/computer-workshop.html) • [📥 دانلود](./Computer_Workshop_Pamphlet.pdf) |
-| 📖 **جزوه جامع کارگاه کامپیوتر (مک)** | آموزش کاربردی مفاهیم اولیه، مبانی سیستم‌عامل و ابزارها | [🌐 Live Demo](https://3ina3.github.io/sina-notes/computer-workshop-macos.html) • [📥 دانلود](./Computer_Workshop_Pamphlet_macOS.pdf) |
+| :--- | :--- | :--- |
+| 📖 **جزوه جامع کارگاه کامپیوتر (ویندوز)** | مفاهیم اولیه، مبانی سیستم‌عامل و ابزارهای عملی (نسخه ویندوز) | [🌐 Live Demo](https://3ina3.github.io/sina-notes/computer-workshop.html) · [📥 دانلود PDF](./Computer_Workshop_Pamphlet.pdf) |
+| 📖 **جزوه جامع کارگاه کامپیوتر (مک)** | مفاهیم اولیه، مبانی سیستم‌عامل و ابزارهای عملی (نسخه macOS) | [🌐 Live Demo](https://3ina3.github.io/sina-notes/computer-workshop-macos.html) · [📥 دانلود PDF](./Computer_Workshop_Pamphlet_macOS.pdf) |
 
-<br>
+---
 
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%"/>
+## 📊 ساختمان داده با پایتون | Data Structures with Python
 
-<br>
-
-## 📊 Data Structures with Python
-### ساختمان داده با پایتون — از صفر تا درخت و گراف
-
-<div align="center">
-
-جزوه کامل و قدم‌به‌قدم از **مبتدی تا پیشرفته**  
-شامل تحلیل الگوریتم، پشته، صف، لیست پیوندی، درخت و گراف با مثال‌های پایتونی
-
-</div>
-
-<br>
+جزوه کامل و قدم‌به‌قدم از **مبتدی تا پیشرفته** برای یادگیری مفاهیم پایه و پیاده‌سازی آن‌ها با پایتون.
 
 | Title / Module | Level | Access |
-| --- | --- | --- |
-| 📘 **جزوه ساختمان داده با Python — از صفر** | مبتدی تا پیشرفته | [🌐 Live Demo](https://3ina3.github.io/sina-notes/) • |
-
-<br>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%"/>
-
-<br>
-
-## ⚡ Digital Logic Circuits
-### مدارهای منطقی و دیجیتال — جزوه کامل با حل تمرین
-
-<div align="center">
-
-جزوه کامل و گام‌به‌گام از **صفر**  
-شامل جبر بول، جدول کارنو (۲ تا ۴ متغیره)، دیکودر، فلیپ‌فلاپ‌ها، جمع‌کننده و مثال‌های حل‌شده
-
-</div>
-
-<br>
-
-| Title / Module | Level | Access |
-| --- | --- | --- |
-| 📗 **جزوه کامل مدارهای منطقی و دیجیتال** | از صفر کامل | [🌐 Live Demo](https://3ina3.github.io/sina-notes/logic-circuits.html) •|
-<br>
+| :--- | :--- | :--- |
+| 📘 **جزوه ساختمان داده با Python — از صفر تا درخت و گراف** | مبتدی تا پیشرفته | [🌐 Live Demo](https://3ina3.github.io/sina-notes/) |
 
 **موضوعات پوشش‌داده‌شده:**
-- جبر بول و قوانین طلایی
-- جدول کارنو (دو، سه و چهار متغیره) با مثال‌های زیاد
-- مدارهای ترکیبی — نیم‌جمع‌کننده و تمام‌جمع‌کننده
-- دیکودر ۲ به ۴ و ۳ به ۸ + طراحی از صفر
-- فلیپ‌فلاپ‌های SR، D، JK و T
-- مالتی‌پلکسر، انکدر، شمارنده و رجیستر شیفت
+* تحلیل الگوریتم و پیچیدگی زمانی و مکانی
+* پشته (Stack)، صف (Queue) و لیست پیوندی (Linked List)
+* درخت‌ها (Trees)، گراف‌ها (Graphs) و مثال‌های عملی پایتون
 
-<br>
+---
 
-**Digital Document ID:** `3INA3-LOGICCIRCUITS-20261013-A7E29C4F`  
-© 2026 Sina Shojaeian (3INA3) — All Rights Reserved
+## ⚡ مدارهای منطقی و دیجیتال | Digital Logic Circuits
 
-<br>
+جزوه جامع و گام‌به‌گام از **صفر کامل** همراه با مثال‌ها و تمرین‌های حل‌شده.
 
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%"/>
+| Title / Module | Level | Access |
+| :--- | :--- | :--- |
+| 📗 **جزوه کامل مدارهای منطقی و دیجیتال** | از صفر کامل | [🌐 Live Demo](https://3ina3.github.io/sina-notes/logic-circuits.html) |
 
-<br>
+**موضوعات پوشش‌داده‌شده:**
+* جبر بول و قوانین طلایی
+* جدول کارنو (دو، سه و چهار متغیره) با مثال‌های متنوع
+* مدارهای ترکیبی: نیم‌جمع‌کننده و تمام‌جمع‌کننده
+* دیکودر ۲ به ۴ و ۳ به ۸ و طراحی از صفر
+* فلیپ‌فلاپ‌های SR، D، JK و T
+* مالتی‌پلکسر، انکدر، شمارنده و رجیستر شیفت
+
+---
 
 <div align="center">
 
-<img src="https://user-images.githubusercontent.com/74038190/212749726-d36b8253-74bb-4509-870d-e29ed3b8ff4a.gif" width="420"/>
-
-<br><br>
-
-**Instructor:** [Sina Shojaeian](https://github.com/3INA3)  
-🧠 AI Engineer & Technical Instructor
-
-<br>
-
-<img src="https://readme-typing-svg.herokuapp.com?font=Poppins&size=22&duration=3000&pause=1000&color=FF00AA&center=true&vCenter=true&width=600&lines=Designed+for+Educational+Clarity;Professional+Academic+Standards" alt="Footer Typing"/>
+**Sina Shojaeian (`3INA3`)** · AI Engineer & Technical Instructor
 
 </div>
