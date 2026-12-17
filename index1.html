@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="publisher" content="SAJINO Academy (آکادمی ساجینو)"><meta name="author" content="Sina Shojaeian (سینا شجاعیان)"><meta name="copyright" content="© 2026 Sina Shojaeian. All rights reserved.">
+<!-- Published by SAJINO Academy (آکادمی ساجینو) · © 2026 Sina Shojaeian (سینا شجاعیان) · github.com/3INA3 · youtube.com/@SAJINO_1 · All rights reserved. Unauthorized copying, redistribution or removal of this notice is prohibited. See LICENSE. -->
+<title>پایتون از صفر · جلسه ۱ ساعته</title>
+<meta name="claude:search" content="Persian RTL interactive Python basics tutorial for university students: variables, conditions, loops, lists, functions, classes, with animated demos and exercises (some with hidden answers).">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--tx:#1b2238;--mut:#5d6580;--ac:#2f4bd8;--ac2:#e0a100;--bd:#dde1ee;--code:#161b2e;--ct:#e6e9f7;--ok:#0f8a5f}
+:root[data-theme=dark]{--bg:#0e121f;--card:#171c2e;--tx:#e4e8f6;--mut:#9aa3c2;--ac:#8aa0ff;--ac2:#f2c14e;--bd:#2a3150;--code:#0a0d18}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.9 Vazirmatn,Tahoma,sans-serif;padding-top:env(safe-area-inset-top,0)}
+#bar{position:fixed;top:0;right:0;height:3px;background:var(--ac2);width:0;z-index:50}
+header.top{position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+header.top b{flex:1}
+button{font:inherit;color:inherit}
+.btn{background:none;border:1px solid var(--bd);border-radius:8px;padding:2px 10px;cursor:pointer}.btn:hover{border-color:var(--ac)}
+nav{position:fixed;top:54px;bottom:0;right:0;width:230px;overflow:auto;padding:16px;border-left:1px solid var(--bd);background:var(--card)}
+nav a{display:block;padding:4px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:14px}
+nav a.on,nav a:hover{background:var(--bg);color:var(--ac);font-weight:700}
+main{margin-right:230px;max-width:900px;padding:24px 32px 80px}
+.hero{padding:30px 0 20px;border-bottom:3px double var(--bd)}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.3;margin:0 0 8px;font-weight:800}
+.hero p{color:var(--mut);margin:4px 0}
+.snake{display:inline-block;animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) rotate(8deg)}}
+section{padding-top:32px;opacity:0;transform:translateY(24px);transition:.6s}section.in{opacity:1;transform:none}
+h2{font-size:26px;margin:0 0 4px;border-bottom:2px solid var(--ac);padding-bottom:6px;display:flex;gap:8px;align-items:center}
+h2 small{display:none;margin-right:auto;font-size:13px;font-weight:400;background:var(--ac2);color:#222;border-radius:20px;padding:0 12px}
+h3{margin:22px 0 6px;font-size:18px;color:var(--ac)}
+.box{border-radius:8px;padding:8px 16px;margin:12px 0;background:var(--card);border:1px solid var(--bd);border-right:4px solid var(--ac2)}
+.tip{border-right-color:var(--ok)}.bug{border-right-color:#d23f3f}
+.code{margin:12px 0;border-radius:10px;overflow:hidden;background:var(--code);direction:ltr;text-align:left}
+.code header{display:flex;justify-content:space-between;padding:4px 12px;background:#00000040;color:#9aa3c2;font:12px monospace}
+.code header button{background:none;border:1px solid #4a5280;color:#c5cbee;border-radius:6px;cursor:pointer}
+.code pre{margin:0;padding:12px 16px;overflow-x:auto;color:var(--ct);font:13.5px/1.65 Consolas,monospace}
+.out{border-top:1px dashed #4a5280;color:#8fd694}
+.k{color:#ff9d6e}.s{color:#8fd694}.c{color:#7b83a8;font-style:italic}.f{color:#7fb2ff}
+code{direction:ltr;unicode-bidi:embed;background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:0 5px;font-size:14px}
+.lab{background:var(--card);border:2px dashed var(--ac);border-radius:12px;padding:14px;margin:14px 0}
+.lab input{font:inherit;direction:ltr;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:2px 8px;width:130px}
+.var{display:inline-block;margin:10px 0;text-align:center;animation:pop .4s}@keyframes pop{from{transform:scale(.5);opacity:0}}
+.var i{display:block;font-style:normal;font-weight:800;direction:ltr}
+.var div{border:3px solid var(--ac);border-radius:10px;min-width:110px;padding:6px 14px;direction:ltr;font:18px monospace}
+.var em{font-size:12px;color:var(--ac2);font-style:normal}
+.chips span{display:inline-block;margin:4px;padding:2px 14px;border-radius:20px;background:var(--ac);color:#fff;direction:ltr;animation:pop .4s}
+.ex{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 16px;margin:10px 0}
+.ex b{color:var(--ac2)}
+details summary{cursor:pointer;color:var(--ok);font-weight:700}
+.solo{color:var(--mut);font-size:14px}
+@media(max-width:800px){nav{display:none;top:50px}nav.open{display:block;z-index:45}main{margin:0;padding:16px}}
+
+body{background:radial-gradient(900px 380px at 85% -60px,color-mix(in srgb,var(--ac) 16%,transparent),transparent),var(--bg)}
+header.top{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 2px 14px #0001}
+.hero{background:linear-gradient(135deg,#2f4bd8,#7b3fe4);color:#fff;border:0;border-radius:22px;padding:34px 30px;box-shadow:0 14px 34px #2f4bd84d}
+.hero p{color:#ffffffe0}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tg{display:inline-block;background:#ffffff2b;color:#fff;border-radius:20px;padding:0 12px;font-size:13px;font-weight:400}
+section{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px 26px;margin:20px 0;box-shadow:0 4px 18px #1b223810}
+h2 small.tg{display:inline-block;background:var(--ac);color:#fff}h2 small.bn,.legend .bn{background:var(--ac2);color:#222}
+.goal{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac) 10%,transparent));border-radius:10px;padding:6px 14px;margin:10px 0}
+.box,.ex,.lab{background:var(--bg)}
+.code{box-shadow:0 6px 18px #0004}.code header{letter-spacing:.5px}
+table{border-collapse:collapse;border-radius:10px}td{border:1px solid var(--bd)!important;padding:6px 10px}
+tr:nth-child(even) td{background:var(--bg)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+footer.cr{margin-top:40px;padding:18px;text-align:center;border:2px double var(--ac);border-radius:14px;color:var(--mut);font-size:14px}
+footer.cr a{color:var(--ac);font-weight:700}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.075;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='210'%3E%3Ctext x='20' y='115' transform='rotate(-25 180 105)' font-family='Tahoma,sans-serif' font-size='17' font-weight='700' fill='%23777'%3ESAJINO Academy %C2%A9 Sina Shojaeian %C2%B7 @SAJINO_1%3C/text%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:reduce){section{opacity:1;transform:none;transition:none}.snake{animation:none}}
+@media print{header.top,nav,#bar{display:none}main{margin:0;max-width:none}section{opacity:1!important;transform:none!important;box-shadow:none;break-inside:avoid-page}}
+@media(max-width:800px){section{padding:16px}.hero{padding:24px 18px}}
+</style></head><body>
+<div id="bar"></div>
+<header class="top"><button class="btn" id="mn" aria-label="منو">☰</button><b>🐍 پایتون از صفر</b><button class="btn" id="th" aria-label="تغییر تم">🌓</button></header>
+<nav id="nv"></nav>
+<main>
+<div class="hero"><h1><span class="snake">🐍</span> پایتون از صفر تا کلاس‌ها</h1>
+<p class=tg style="font-size:14px">🎓 منتشر شده از آکادمی ساجینو · SAJINO Academy</p>
+<p>جلسه‌ی یک‌ساعته · متغیر، شرط، حلقه، لیست، تابع، کلاس</p>
+<p>هر بخش: توضیح ساده ← مثال ← تمرین (بعضی‌ها با جواب، بعضی‌ها برای حل در کلاس)</p></div>
+<div class=legend><span class=tg>🎯 بخش‌های اصلی ≈ ۶۰ دقیقه</span><span class="tg bn">⭐ تکمیلی ≈ ۳۷ دقیقه (مرور یا جلسه‌ی دوم)</span></div>
+<div class="box tip"><b>🌍 پایتون کجا استفاده می‌شود؟</b> هوش مصنوعی و ChatGPT، تحلیل داده، وب‌سایت‌ها (Instagram و YouTube)، ربات و اتوماسیون کارهای تکراری، شبکه و امنیت، پردازش تصویر، بازی، علوم و مهندسی. هر مبحث پایین، کاربرد واقعی خودش را هم دارد.</div>
+<div id="app"></div>
+<div class="box tip"><b>🎉 تمام شد!</b> قدم بعدی: ماژول‌ها و کتابخانه‌ها (math، random، json)، pandas و matplotlib و یک پروژه‌ی کوچک. و مهم‌تر: هر روز کد بنویسید.</div>
+<footer class=cr><b>🎓 منتشر شده از آکادمی ساجینو (SAJINO Academy)</b><br><b>© ۲۰۲۶ سینا شجاعیان (Sina Shojaeian) — تمام حقوق محفوظ است</b><br>GitHub: <a href="https://github.com/3INA3">github.com/3INA3</a> · YouTube: <a href="https://youtube.com/@SAJINO_1">@SAJINO_1</a><br><small>کپی، انتشار مجدد، فروش یا حذف نام سازنده بدون اجازه‌ی کتبی ممنوع است. جزئیات در فایل LICENSE.</small></footer>
+</main>
+<script>
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl=s=>esc(s).replace(/(#.*)|("[^"]*"|'[^']*')|\b(def|class|if|elif|else|for|while|in|return|import|and|or|not|True|False|None|break|continue|self)\b|\b([a-zA-Z_]\w*)(?=\()/g,(m,c,s2,k,f)=>c?`<span class=c>${c}</span>`:s2?`<span class=s>${s2}</span>`:k?`<span class=k>${k}</span>`:`<span class=f>${f}</span>`);
+const C=(code,out)=>`<div class=code><header><span>python</span><button onclick="cp(this)">کپی</button></header><pre>${hl(code.trim())}</pre>${out?`<pre class=out>${esc(out.trim())}</pre>`:''}</div>`;
+const Q=(n,t,a)=>`<div class=ex><b>تمرین ${n}:</b> ${t}${a?`<details><summary>دیدن جواب</summary>${C(a)}</details>`:'<div class=solo>✍️ بدون جواب — با هم در کلاس حل می‌کنیم</div>'}</div>`;
+const S=[
+{t:'شروع و print',m:5,h:`<p>پایتون خواناترین زبان برنامه‌نویسی است. برنامه یعنی <b>دستورهایی که کامپیوتر خط‌به‌خط اجرا می‌کند</b>. اولین دستور: <code>print</code> که چیزی روی صفحه نشان می‌دهد.</p>
+${C('print("سلام دنیا!")\nprint("من پایتون یاد می‌گیرم")\nprint(2 + 3)  # عبارت ریاضی هم می‌شود','سلام دنیا!\nمن پایتون یاد می‌گیرم\n5')}
+<div class="box"><b>کامنت:</b> هرچه بعد از <code>#</code> بیاید نادیده گرفته می‌شود؛ مخصوص یادداشت برای خودمان.</div>
+${Q(1,'برنامه‌ای بنویسید که اسم و رشته‌تان را در دو خط چاپ کند.','print("علی")\nprint("مهندسی کامپیوتر")')}`},
+{t:'متغیر و انواع داده',m:8,h:`<p>متغیر مثل یک <b>جعبه‌ی برچسب‌دار</b> است: اسم دارد و مقدار را نگه می‌دارد. با <code>=</code> مقدار می‌دهیم.</p>
+<div class=lab><b>🧪 آزمایشگاه:</b> اسم و مقدار بدهید ببینید جعبه چه می‌شود:<br>
+<input id=vn value="age"> = <input id=vv value="20"> <button class=btn onclick=lab()>بساز</button><br><div id=vo></div></div>
+${C('name = "سارا"      # str  (متن)\nage = 20          # int  (عدد صحیح)\ngpa = 18.5        # float (اعشاری)\npassed = True     # bool (درست/نادرست)\nprint(type(gpa))','<class \'float\'>')}
+<h3>عملگرها</h3>
+${C('print(7 + 2, 7 - 2, 7 * 2)\nprint(7 / 2)    # 3.5\nprint(7 // 2)   # 3  (تقسیم صحیح)\nprint(7 % 2)    # 1  (باقیمانده)\nprint(2 ** 10)  # 1024 (توان)','9 5 14\n3.5\n3\n1\n1024')}
+<h3>ورودی از کاربر</h3>
+${C('name = input("اسمت؟ ")\nage = int(input("سنت؟ "))   # input همیشه متن است!\nprint(f"سلام {name}، سال بعد {age + 1} ساله می‌شوی")')}
+<div class="box bug"><b>⚠️ خطای رایج:</b> <code>"5" + 3</code> خطا می‌دهد، چون متن با عدد جمع نمی‌شود. اول <code>int()</code> بزنید.</div>
+${Q(1,'دو عدد از کاربر بگیرید و جمع، تفاضل و میانگین‌شان را چاپ کنید.','a = float(input())\nb = float(input())\nprint(a + b, a - b, (a + b) / 2)')}
+${Q(2,'عددی مثل ۲۵۴ ثانیه بگیرید و آن را به «دقیقه و ثانیه» تبدیل کنید. (راهنما: // و %)')}`},
+{t:'شرط‌ها (if)',m:8,h:`<p>شرط یعنی <b>تصمیم‌گیری</b>: اگر این درست بود، آن کار را بکن، وگرنه کار دیگر. <b>تورفتگی (۴ فاصله)</b> در پایتون معنا دارد!</p>
+${C('score = 15\nif score >= 17:\n    print("عالی")\nelif score >= 10:\n    print("قبول")\nelse:\n    print("مردود")','قبول')}
+<table style="width:100%;text-align:center;border-collapse:collapse" border=1><tr><td><code>==</code> مساوی</td><td><code>!=</code> نامساوی</td><td><code>&gt; &lt; &gt;= &lt;=</code></td><td><code>and or not</code></td></tr></table>
+${C('age = 22\nhas_card = True\nif age >= 18 and has_card:\n    print("ورود آزاد")')}
+<div class="box bug"><b>⚠️</b> <code>=</code> یعنی مقداردهی، <code>==</code> یعنی مقایسه. زیاد اشتباه می‌شود!</div>
+${Q(1,'عددی بگیرید و بگویید زوج است یا فرد.','n = int(input())\nif n % 2 == 0:\n    print("زوج")\nelse:\n    print("فرد")')}
+${Q(2,'سه عدد بگیرید و بزرگ‌ترینشان را چاپ کنید (بدون max).')}
+${Q(3,'نمره‌ی عددی را بگیرید و حرفی (A تا F) چاپ کنید.')}`},
+{t:'حلقه‌ها (for / while)',m:9,h:`<p>حلقه یعنی <b>تکرار</b>. به‌جای نوشتن ۱۰۰ بار print، یک حلقه می‌نویسیم.</p>
+<div class=lab><b>▶️ اجرای گام‌به‌گام</b> <code>for i in range(1, 6)</code><br><button class=btn onclick=step()>گام بعدی</button> <button class=btn onclick=rst()>از اول</button><div class=chips id=ch></div></div>
+${C('for i in range(1, 6):\n    print(i * i)','1\n4\n9\n16\n25')}
+<h3>while: تا وقتی شرط برقرار است</h3>
+${C('count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint("پرتاب! 🚀")','3\n2\n1\nپرتاب! 🚀')}
+<div class="box bug"><b>⚠️ حلقه‌ی بی‌نهایت:</b> اگر در while شرط هرگز نادرست نشود برنامه تمام نمی‌شود (Ctrl+C). <code>break</code> حلقه را قطع و <code>continue</code> دور فعلی را رد می‌کند.</div>
+${Q(1,'مجموع اعداد ۱ تا ۱۰۰ را حساب کنید.','total = 0\nfor i in range(1, 101):\n    total += i\nprint(total)')}
+${Q(2,'جدول ضرب عدد دلخواه (۱ تا ۱۰) را چاپ کنید.','n = int(input())\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n*i}")')}
+${Q(3,'از کاربر عدد بگیرید تا وقتی عدد ۰ وارد کند؛ سپس مجموع را چاپ کنید.')}
+${Q(4,'مثلث ستاره‌ای با حلقه‌ی تودرتو بکشید (ردیف i شامل i ستاره).')}`},
+{t:'لیست و دیکشنری',m:8,h:`<p><b>لیست</b>: مجموعه‌ای مرتب از چیزها. اندیس از <b>۰</b> شروع می‌شود.</p>
+${C('fruits = ["سیب", "موز", "گیلاس"]\nprint(fruits[0])      # سیب\nprint(fruits[-1])     # گیلاس (از آخر)\nfruits.append("انار") # اضافه\nprint(len(fruits))    # 4\nfor f in fruits:\n    print(f)','سیب\nگیلاس\n4\nسیب\nموز\nگیلاس\nانار')}
+<p><b>دیکشنری</b>: جفت «کلید ← مقدار»، مثل دفترچه تلفن.</p>
+${C('student = {"name": "علی", "age": 21}\nstudent["gpa"] = 17.2\nprint(student["name"])\nfor key, value in student.items():\n    print(key, value)')}
+${Q(1,'لیست [4, 9, 2, 7] را بسازید و بزرگ‌ترین و مجموع عناصرش را بدون max/sum بیابید.','nums = [4, 9, 2, 7]\nbig = nums[0]\ntotal = 0\nfor x in nums:\n    total += x\n    if x > big:\n        big = x\nprint(big, total)')}
+${Q(2,'متنی بگیرید و با دیکشنری بشمارید هر حرف چند بار آمده.')}`},
+{t:'تابع‌ها',m:8,h:`<p>تابع یک <b>بلوک کد با نام</b> است که هر وقت خواستیم صدایش می‌زنیم. جلوی تکرار را می‌گیرد و کد را مرتب می‌کند.</p>
+${C('def square(x):          # تعریف\n    return x * x\n\nprint(square(5))          # فراخوانی\n\ndef greet(name, hello="سلام"):   # مقدار پیش‌فرض\n    return f"{hello} {name}"\n\nprint(greet("سارا"))\nprint(greet("علی", "درود"))','25\nسلام سارا\nدرود علی')}
+<div class="box tip"><b>💡</b> <code>return</code> مقدار را برمی‌گرداند و تابع را تمام می‌کند؛ <code>print</code> فقط نمایش می‌دهد. فرقشان را یاد بگیرید!</div>
+${Q(1,'تابعی بنویسید که عددی بگیرد و بگوید اول است یا نه.','def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True')}
+${Q(2,'تابعی که لیستی از نمره‌ها بگیرد و میانگین را برگرداند.')}
+${Q(3,'تابع فاکتوریل را یک بار با حلقه و یک بار بازگشتی بنویسید.')}`},
+{t:'کلاس‌ها (OOP)',m:8,h:`<p>کلاس یک <b>قالب/نقشه</b> است و شیء (object) <b>ساخته‌شده از آن نقشه</b>. مثل «نقشه‌ی خودرو» و «ماشین‌های واقعی».</p>
+${C('class Student:\n    def __init__(self, name, gpa):   # سازنده\n        self.name = name\n        self.gpa = gpa\n\n    def intro(self):\n        return f"من {self.name} هستم، معدل {self.gpa}"\n\ns1 = Student("سارا", 19)\ns2 = Student("علی", 16.5)\nprint(s1.intro())\nprint(s2.name)','من سارا هستم، معدل 19\nعلی')}
+<div class="box"><code>self</code> یعنی «همین شیء». هر شیء مقدارهای مخصوص خودش را دارد.</div>
+${Q(1,'کلاس BankAccount با balance و متدهای deposit و withdraw (برداشت بیشتر از موجودی ممنوع).','class BankAccount:\n    def __init__(self, balance=0):\n        self.balance = balance\n    def deposit(self, x):\n        self.balance += x\n    def withdraw(self, x):\n        if x <= self.balance:\n            self.balance -= x\n        else:\n            print("موجودی کافی نیست")')}
+${Q(2,'کلاس Rectangle با طول و عرض و متدهای مساحت و محیط بسازید.')}
+${Q(3,'پروژه‌ی پایانی: برنامه‌ی «مدیریت دانشجو» با لیستی از اشیاء Student؛ منو با while برای افزودن، نمایش و میانگین معدل.')}`}
+];
+S.splice(5,0,{t:'رشته‌ها (متن)',m:8,h:`<p>رشته (str) یعنی هر متن. بیشترین کار برنامه‌ها با متن است: نام کاربر، ایمیل، پیام، فایل. پایتون ابزارهای زیادی برای متن دارد.</p>
+${C('s = "Python Is Fun"\nprint(len(s))        # 13 (تعداد حروف)\nprint(s[0], s[-1])   # P n\nprint(s[0:6])        # Python (برش: از ۰ تا قبل از ۶)\nprint(s[::-1])       # nuF sI nohtyP (برعکس)','13\nP n\nPython\nnuF sI nohtyP')}
+<h3>متدهای پرکاربرد</h3>
+${C('t = "  Ali@Mail.com  "\nprint(t.strip())            # حذف فاصله‌ها از دو طرف\nprint(t.strip().lower())    # ali@mail.com\nprint("a,b,c".split(","))   # ["a", "b", "c"]\nprint("-".join(["09", "12"])) # 09-12\nprint("hello".replace("l", "L"))   # heLLo\nprint("@" in t)              # True\nprint("hello".find("l"))     # 2 (اندیس اولین l)')}
+<div class="box"><b>f-string:</b> بهترین راه ساخت متن با مقدار متغیرها: <code>f"{name} نمره {score:.1f} گرفت"</code>. عبارت <code>:.1f</code> یعنی یک رقم اعشار.</div>
+<div class="box tip"><b>🌍 کاربرد:</b> پاک‌سازی ورودی کاربر (حذف فاصله‌ی اضافی، یکسان‌سازی حروف کوچک/بزرگ)، بررسی ایمیل، پردازش پیام‌ها و لاگ‌ها.</div>
+<div class="box bug"><b>⚠️</b> رشته <b>تغییرناپذیر</b> است: <code>s[0]="J"</code> خطا می‌دهد. باید رشته‌ی جدید بسازید.</div>
+${Q(1,'متنی بگیرید و تعداد حروف صدادار (a,e,i,o,u) را بشمارید.','s = input().lower()\ncount = 0\nfor ch in s:\n    if ch in "aeiou":\n        count += 1\nprint(count)')}
+${Q(2,'بررسی کنید متنی <b>palindrome</b> است یا نه (مثل level).','s = input().strip().lower()\nif s == s[::-1]:\n    print("palindrome")\nelse:\n    print("نه")')}
+${Q(3,'نام کامل «علی رضایی» را بگیرید و جدا کنید: نام و نام‌خانوادگی را جدا چاپ کنید.')}`},{t:'tuple، set و list comprehension',m:7,h:`<p>سه ابزار دیگر برای نگه‌داری داده:</p>
+<h3>tuple: لیست قفل‌شده</h3>
+${C('point = (3, 4)      # تغییر نمی‌کند\nx, y = point        # باز کردن (unpacking)\nprint(x, y)\nprint(max(3, 9, 5)) # 9','3 4\n9')}
+<h3>set: مجموعه‌ی بدون تکرار</h3>
+${C('names = ["a", "b", "a", "c", "b"]\nunique = set(names)\nprint(unique)         # {"a","b","c"} ترتیب مهم نیست\nprint(len(unique))    # 3\nprint({1,2,3} & {2,3,4})  # اشتراک: {2, 3}','{\'a\', \'b\', \'c\'}\n3\n{2, 3}')}
+<h3>list comprehension: ساخت لیست در یک خط</h3>
+${C('squares = [x * x for x in range(1, 6)]\nprint(squares)     # [1, 4, 9, 16, 25]\nevens = [x for x in range(20) if x % 2 == 0]\nprint(evens)\nnums = [5, 3, 8, 1]\nnums.sort()        # مرتب‌سازی همان لیست\nprint(sorted(nums, reverse=True))  # لیست جدید نزولی')}
+<div class="box tip"><b>🌍 کاربرد:</b> حذف موارد تکراری از داده، پیدا کردن اشتراک دو لیست دانشجو، فیلتر کردن داده‌ها در یک خط (پایه‌ی تحلیل داده با pandas).</div>
+<div class="box"><b>چه زمانی کدام؟</b> ترتیب و تکرار مهم ← list · قفل و ثابت ← tuple · بدون تکرار و جست‌وجوی سریع ← set · کلید و مقدار ← dict.</div>
+${Q(1,'لیست اعداد را بگیرید و تکراری‌ها را حذف کنید.','nums = [1, 2, 2, 3, 3, 3]\nprint(list(set(nums)))')}
+${Q(2,'با comprehension، لیست مکعب اعداد زوج ۱ تا ۱۰ را بسازید.','print([x**3 for x in range(1, 11) if x % 2 == 0])')}
+${Q(3,'دو لیست دانشجوی کلاس A و B دارید؛ کسانی که در هر دو هستند را پیدا کنید.')}`});
+S.splice(8,0,{t:'خطاها و try/except',m:6,h:`<p>خطا حتماً پیش می‌آید؛ مثلاً کاربر به‌جای عدد، متن می‌نویسد. برنامه‌ی حرفه‌ای <b>نمی‌ترکد</b>، خطا را مدیریت می‌کند.</p>
+${C('try:\n    age = int(input("سن: "))\n    print(10 / age)\nexcept ValueError:\n    print("باید عدد وارد کنید")\nexcept ZeroDivisionError:\n    print("صفر مجاز نیست")\nfinally:\n    print("پایان")  # همیشه اجرا می‌شود')}
+<h3>الگوی طلایی: تا ورودی درست نشد، دوباره بپرس</h3>
+${C('while True:\n    try:\n        n = int(input("عدد: "))\n        break\n    except ValueError:\n        print("عدد درست وارد کن!")\nprint("گرفتم:", n)')}
+<div class="box tip"><b>🌍 کاربرد:</b> هر برنامه‌ای که ورودی از کاربر، فایل یا اینترنت می‌گیرد به این نیاز دارد.</div>
+<div class="box"><b>خطاهای رایج:</b> <code>ValueError</code> مقدار نامناسب · <code>IndexError</code> اندیس خارج از لیست · <code>KeyError</code> کلید ناموجود · <code>NameError</code> متغیر تعریف‌نشده · <code>TypeError</code> نوع اشتباه · <code>IndentationError</code> تورفتگی غلط.</div>
+${Q(1,'تابعی بنویسید که تقسیم دو عدد را برگرداند و در تقسیم بر صفر پیام مناسب بدهد.','def safe_div(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return "تقسیم بر صفر ممکن نیست"')}
+${Q(2,'برنامه‌ای که تا وقتی عددی بین ۱ تا ۱۰۰ نگرفته، دوباره بپرسد.')}`},{t:'کار با فایل',m:6,h:`<p>متغیرها با پایان برنامه پاک می‌شوند. برای <b>ذخیره‌ی دائمی</b> از فایل استفاده می‌کنیم. <code>with</code> فایل را خودکار می‌بندد.</p>
+${C('# نوشتن  ("w" = پاک و بازنویسی،  "a" = اضافه به انتها)\nwith open("grades.txt", "w", encoding="utf-8") as f:\n    f.write("علی,18\\n")\n    f.write("سارا,20\\n")\n\n# خواندن\nwith open("grades.txt", encoding="utf-8") as f:\n    for line in f:\n        name, grade = line.strip().split(",")\n        print(name, "->", int(grade))','علی -> 18\nسارا -> 20')}
+<div class="box bug"><b>⚠️</b> برای متن فارسی همیشه <code>encoding="utf-8"</code> بدهید، وگرنه در ویندوز حروف خراب می‌شوند.</div>
+<div class="box tip"><b>🌍 کاربرد:</b> ذخیره‌ی نمرات، تنظیمات برنامه، خواندن فایل‌های CSV داده، ثبت لاگ.</div>
+${Q(1,'نام ۳ دانشجو را از کاربر بگیرید و در فایل names.txt ذخیره کنید.','with open("names.txt", "w", encoding="utf-8") as f:\n    for i in range(3):\n        f.write(input("نام: ") + "\\n")')}
+${Q(2,'فایل grades.txt را بخوانید و میانگین نمره‌ها را چاپ کنید.')}`});
+S[4].h+=`<div class=lab><b>🎬 انیمیشن زنده‌ی لیست:</b> دکمه‌ها را بزنید و ببینید اندیس‌ها چطور جابه‌جا می‌شوند.<br><button class=btn onclick="la('a')">append</button> <button class=btn onclick="la('i')">insert(0)</button> <button class=btn onclick="la('p')">pop()</button> <button class=btn onclick="la('r')">reverse()</button> <button class=btn onclick="la('s')">sort()</button><div class=chips id=lv></div><div class=solo id=lc dir=ltr></div></div>`;
+S.splice(11,0,{t:'وراثت، چندریختی و کپسوله‌سازی',m:10,h:`<p>در بخش قبل یک کلاس ساختیم. حالا سه ایده‌ی اصلی OOP که برنامه‌های بزرگ را قابل‌مدیریت می‌کنند:</p>
+<div class=lab><b>🧪 کارخانه‌ی شیء:</b> از کلاس <code>Student</code> چند شیء بسازید؛ هر کدام داده‌ی مخصوص خودش و شناسه‌ی حافظه‌ی جدا دارد.<br>name: <input id=oname value="سارا"> gpa: <input id=ogpa value="19"> <button class=btn onclick=mk()>Student(...) بساز</button><br><div id=obj></div></div>
+<h3>۱. متد ویژه‌ی __str__</h3>
+<p>تعیین می‌کند شیء هنگام print چطور نمایش داده شود. بدون آن فقط آدرس حافظه می‌بینید.</p>
+${C('class Student:\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n\n    def __str__(self):\n        return f"{self.name} (معدل {self.gpa})"\n\nprint(Student("علی", 17))','علی (معدل 17)')}
+<h3>۲. وراثت (Inheritance)</h3>
+<p>کلاس فرزند همه‌ی ویژگی‌های والد را می‌گیرد و چیزهای خودش را اضافه می‌کند؛ <b>یک بار می‌نویسیم، چند جا استفاده می‌کنیم</b>. <code>super()</code> سازنده‌ی والد را صدا می‌زند.</p>
+${C('class Person:\n    def __init__(self, name):\n        self.name = name\n    def hello(self):\n        return f"سلام، من {self.name} هستم"\n\nclass Professor(Person):          # ارث از Person\n    def __init__(self, name, course):\n        super().__init__(name)      # سازنده‌ی والد\n        self.course = course\n    def teach(self):\n        return f"{self.name} درس {self.course} را تدریس می‌کند"\n\np = Professor("دکتر اسدی", "ساختمان داده")\nprint(p.hello())    # از والد\nprint(p.teach())    # مال خودش','سلام، من دکتر اسدی هستم\nدکتر اسدی درس ساختمان داده را تدریس می‌کند')}
+<h3>۳. چندریختی (Polymorphism)</h3>
+<p>چند کلاس، <b>یک نام متد</b>، هر کدام رفتار مخصوص خودش. صدا زننده لازم نیست بداند با چه نوعی کار می‌کند.</p>
+${C('class Animal:\n    def speak(self):\n        return "..."\nclass Dog(Animal):\n    def speak(self):            # بازنویسی (override)\n        return "هاپ هاپ"\nclass Cat(Animal):\n    def speak(self):\n        return "میو"\n\nfor a in [Dog(), Cat(), Animal()]:\n    print(a.speak())','هاپ هاپ\nمیو\n...')}
+<div class="box tip"><b>🌍 کاربرد:</b> در بازی: کلاس <code>Enemy</code> و فرزندان <code>Zombie</code> و <code>Dragon</code> هر کدام <code>attack()</code> خودشان را دارند. در فروشگاه: <code>Payment</code> و فرزندان <code>CardPayment</code> و <code>CashPayment</code> که همه <code>pay()</code> دارند.</div>
+<h3>۴. کپسوله‌سازی (Encapsulation)</h3>
+<p>داده‌ی حساس را از دسترسی مستقیم محافظت می‌کنیم. قرارداد پایتون: نامی که با <code>_</code> شروع شود یعنی «داخلی است، دست نزن». <code>@property</code> کنترل می‌کند چه مقداری قبول شود.</p>
+${C('class Account:\n    def __init__(self, balance):\n        self._balance = balance\n\n    @property\n    def balance(self):             # خواندن\n        return self._balance\n\n    def withdraw(self, x):\n        if x > self._balance:\n            raise ValueError("موجودی کافی نیست")\n        self._balance -= x\n\nacc = Account(100)\nacc.withdraw(30)\nprint(acc.balance)','70')}
+<div class="box bug"><b>⚠️ خطای رایج:</b> در کلاس فرزند، اگر <code>super().__init__()</code> را فراموش کنید، ویژگی‌های والد ساخته نمی‌شوند و بعداً <code>AttributeError</code> می‌گیرید.</div>
+${Q(1,'کلاس Shape با متد area بسازید؛ فرزندان Circle و Rectangle متد area را بازنویسی کنند. سپس لیستی از آن‌ها بسازید و مجموع مساحت‌ها را چاپ کنید.','import math\nclass Shape:\n    def area(self): return 0\nclass Circle(Shape):\n    def __init__(self, r): self.r = r\n    def area(self): return math.pi * self.r ** 2\nclass Rectangle(Shape):\n    def __init__(self, w, h): self.w, self.h = w, h\n    def area(self): return self.w * self.h\n\nshapes = [Circle(2), Rectangle(3, 4)]\nprint(sum(s.area() for s in shapes))')}
+${Q(2,'کلاس Person (نام و سن) و فرزند Student (با معدل) و فرزند Professor (با درس). برای هر دو __str__ بنویسید.')}
+${Q(3,'کلاس Employee با حقوق پایه و متد salary(). فرزند Manager که پاداش اضافه می‌کند و salary را بازنویسی می‌کند. لیست مخلوطی از کارمندان بسازید و مجموع حقوق را چاپ کنید.')}
+${Q(4,'<b>چالش:</b> کلاس Library شامل لیستی از اشیاء Book؛ متدهای افزودن، جستجو بر اساس عنوان، و امانت دادن (کتاب امانت‌داده‌شده دوباره امانت داده نشود).')}`});
+let L=['سیب','موز'];const W=['انار','گیلاس','توت','هلو'];let wi=0,oc=0;
+function lr(c){lv.innerHTML=L.map((x,i)=>`<span>[${i}] ${x}</span>`).join('');lc.textContent=c+'   →   len = '+L.length}
+function la(k){const w=W[wi++%4];let c;if(k=='a'){L.push(w);c='fruits.append("'+w+'")'}else if(k=='i'){L.unshift(w);c='fruits.insert(0, "'+w+'")'}else if(k=='p'){c='fruits.pop()  # حذف: '+(L.pop()||'خالی بود')}else if(k=='r'){L.reverse();c='fruits.reverse()'}else{L.sort();c='fruits.sort()'}lr(c)}
+setTimeout(()=>lr('fruits = ["سیب", "موز"]'));
+function mk(){oc++;obj.insertAdjacentHTML('beforeend',`<div class=var><i>s${oc} = Student(...)</i><div>name: ${esc(oname.value)}<br>gpa: ${esc(ogpa.value)}</div><em>id: ${1000+Math.floor(Math.random()*9000)}</em></div> `)}
+S.push({t:'آزمون نهایی',m:5,h:`<p>۸ سؤال سریع؛ روی گزینه بزنید و بلافاصله جواب و توضیح را ببینید. مناسب پایان کلاس یا مسابقه‌ی گروهی.</p><div id=qz></div>`});
+S.push({t:'Cheat Sheet (برگه‌ی تقلب)',m:0,h:`<p>خلاصه‌ی یک‌صفحه‌ای همه‌ی چیزهایی که یاد گرفتیم:</p>
+<div class=tw style="overflow-x:auto"><table border=1 style="width:100%;border-collapse:collapse;font-size:14px">
+<tr><td>متغیر / نوع</td><td dir=ltr><code>x = 5 · type(x) · int() float() str()</code></td></tr>
+<tr><td>ورودی / خروجی</td><td dir=ltr><code>input() · print(f"{x:.2f}")</code></td></tr>
+<tr><td>عملگرها</td><td dir=ltr><code>+ - * / // % ** · == != and or not</code></td></tr>
+<tr><td>شرط</td><td dir=ltr><code>if … : / elif … : / else :</code></td></tr>
+<tr><td>حلقه</td><td dir=ltr><code>for i in range(n): · while cond: · break · continue</code></td></tr>
+<tr><td>لیست</td><td dir=ltr><code>append · insert · pop · sort · len · l[1:3]</code></td></tr>
+<tr><td>دیکشنری</td><td dir=ltr><code>d["k"] · d.items() · d.get("k", 0)</code></td></tr>
+<tr><td>رشته</td><td dir=ltr><code>strip · split · join · replace · lower · s[::-1]</code></td></tr>
+<tr><td>set / tuple</td><td dir=ltr><code>set(l) · a &amp; b · (1, 2)</code></td></tr>
+<tr><td>comprehension</td><td dir=ltr><code>[x*x for x in l if x &gt; 0]</code></td></tr>
+<tr><td>تابع</td><td dir=ltr><code>def f(a, b=1, *args, **kw): return …</code></td></tr>
+<tr><td>خطا</td><td dir=ltr><code>try: … except ValueError: … finally: …</code></td></tr>
+<tr><td>فایل</td><td dir=ltr><code>with open(p, "r", encoding="utf-8") as f:</code></td></tr>
+<tr><td>کلاس</td><td dir=ltr><code>class B(A): def __init__(self): super().__init__()</code></td></tr>
+<tr><td>ماژول</td><td dir=ltr><code>import x · from x import y · pip install x</code></td></tr>
+<tr><td>pandas</td><td dir=ltr><code>read_csv · df[df.g &gt; 15] · groupby · mean</code></td></tr>
+</table></div>
+<div class="box tip"><b>🏁 پایان دوره!</b> بهترین راه یادگیری: هر روز یک مسئله حل کنید و یک پروژه‌ی کوچک واقعی (ربات تلگرام، مدیریت هزینه، تحلیل داده) بسازید.</div>`});
+const QZ=[['خروجی print(7 // 2) چیست؟',['3.5','3','4','2'],1,'// تقسیم صحیح است و قسمت اعشاری را حذف می‌کند.'],['نوع داده‌ی {"a": 1} چیست؟',['list','tuple','dict','set'],2,'آکولاد با جفت کلید:مقدار یعنی دیکشنری.'],['range(1, 5) کدام اعداد را تولید می‌کند؟',['1 تا 5','1 تا 4','0 تا 4','0 تا 5'],1,'عدد انتها شامل نمی‌شود.'],['"hello"[::-1] چیست؟',['hello','olleh','h','error'],1,'گام -1 رشته را برعکس می‌کند.'],['تابعی که return ندارد چه برمی‌گرداند؟',['0','""','None','خطا'],2,'پایتون در این حالت None برمی‌گرداند.'],['اندیس آخرین عنصر لیستی با ۵ عضو؟',['5','4','6','-0'],1,'اندیس از صفر شروع می‌شود (یا l[-1]).'],['len(set([1, 1, 2])) چند است؟',['3','2','1','خطا'],1,'set تکراری‌ها را حذف می‌کند.'],['super().__init__() چه می‌کند؟',['کلاس را حذف می‌کند','سازنده‌ی کلاس والد را صدا می‌زند','شیء جدید می‌سازد','هیچ‌کاری'],1,'تا ویژگی‌های والد هم ساخته شوند.']];let qd={};
+function qinit(){qz.innerHTML=QZ.map((x,i)=>'<div class=ex><b>'+(i+1)+'.</b> '+x[0]+'<div dir=ltr style="text-align:right">'+x[1].map((o,j)=>'<button class=btn style="margin:3px" onclick="qa('+i+','+j+',this)">'+o+'</button>').join('')+'</div><div class=solo id=qe'+i+'></div></div>').join('')+'<div class=box id=qs>امتیاز: ۰</div>'}
+function qa(i,j,b){if(qd[i]!==undefined)return;qd[i]=j==QZ[i][2];const bs=b.parentNode.children;b.style.cssText+='background:'+(qd[i]?'#0f8a5f':'#d23f3f')+';color:#fff';bs[QZ[i][2]].style.cssText+='background:#0f8a5f;color:#fff';document.getElementById('qe'+i).textContent=(qd[i]?'✅ ':'❌ ')+QZ[i][3];const s=Object.values(qd).filter(Boolean).length,a=Object.keys(qd).length;qs.textContent='امتیاز: '+s+' از '+QZ.length+(a==QZ.length?(s>=7?' 🏆 عالی!':s>=5?' 👍 خوب بود، یک مرور کوچک کافی است':' 📚 بخش‌های اصلی را دوباره مرور کنید'):' (پاسخ‌داده‌شده: '+a+')')}
+setTimeout(qinit);
+{const c=S[S.length-1];c.h=c.h.replace(/<tr><td>(ماژول|pandas)<\/td>[\s\S]*?<\/tr>\n?/g,'')}
+const app=document.getElementById('app'),nv=document.getElementById('nv');
+const BONUS=[5,6,8,9,11],G=['با print خروجی بگیرید و کامنت بنویسید.','متغیر بسازید، انواع داده را بشناسید و از کاربر ورودی بگیرید.','با if / elif / else تصمیم‌گیری کنید.','با for و while کارهای تکراری را خودکار کنید.','داده‌ها را در لیست و دیکشنری نگه دارید و پیمایش کنید.','متن را برش بزنید، پاک‌سازی و جست‌وجو کنید.','بدانید کِی list، tuple، set یا dict مناسب است.','کد تکراری را به تابع تبدیل کنید و فرق print و return را بدانید.','برنامه‌ای بنویسید که با ورودی اشتباه نمی‌ترکد.','داده را در فایل ذخیره و دوباره بخوانید.','با کلاس و شیء، مدل کوچکی از دنیای واقعی بسازید.','با وراثت و چندریختی از کد تکراری جلوگیری کنید.','یادگیری‌تان را با ۸ سؤال بسنجید.',''];
+S.forEach((s,i)=>{const b=BONUS.includes(i),tag=s.m?`<small class="tg ${b?'bn':''}">${b?'⭐ تکمیلی':'🎯 اصلی'} · ⏱ ${s.m} دقیقه</small>`:'<small class=tg>📌 مرجع</small>';app.insertAdjacentHTML('beforeend',`<section id=s${i}><h2>${i+1}. ${s.t}${tag}</h2>${G[i]?`<p class=goal>🎯 <b>هدف:</b> ${G[i]}</p>`:''}${s.h}</section>`);nv.insertAdjacentHTML('beforeend',`<a href="#s${i}">${i+1}. ${s.t}</a>`)});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');nv.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash=='#'+x.target.id))}}),{threshold:.1});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+addEventListener('scroll',()=>{const d=document.documentElement;bar.style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%'});
+try{const sv=localStorage.getItem('th');if(sv)document.documentElement.dataset.theme=sv}catch(e){}
+th.onclick=()=>{const r=document.documentElement,v=r.dataset.theme=='dark'?'light':'dark';r.dataset.theme=v;try{localStorage.setItem('th',v)}catch(e){}};
+mn.onclick=()=>nv.classList.toggle('open');nv.onclick=()=>nv.classList.remove('open');
+const SIG='SAJINO Academy · © Sina Shojaeian · github.com/3INA3 · youtube.com/@SAJINO_1';
+function fb(t,ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+function cp(b){const t=b.closest('.code').querySelector('pre').innerText+'\n\n# '+SIG,ok=()=>{b.textContent='✓';setTimeout(()=>b.textContent='کپی',1200)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok));else fb(t,ok)}
+document.addEventListener('copy',e=>{const t=String(getSelection());if(t.length>150&&e.clipboardData){e.clipboardData.setData('text/plain',t+'\n\n— © سینا شجاعیان · '+SIG);e.preventDefault()}});
+console.log('%c'+SIG,'font:700 14px sans-serif;color:#2f4bd8');
+function lab(){const v=vv.value.trim();let t='str',d=`"${v}"`;if(/^-?\d+$/.test(v)){t='int';d=v}else if(/^-?\d*\.\d+$/.test(v)){t='float';d=v}else if(v=='True'||v=='False'){t='bool';d=v}
+vo.innerHTML=`<div class=var><i>${esc(vn.value)}</i><div>${esc(d)}</div><em>type: ${t}</em></div>`}lab();
+let n=0;function step(){if(n<5){n++;ch.insertAdjacentHTML('beforeend',`<span>i = ${n} ← خروجی ${n*n}</span>`)}}function rst(){n=0;ch.innerHTML=''}
+</script></body></html>
