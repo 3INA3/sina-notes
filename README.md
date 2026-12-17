@@ -97,6 +97,7 @@ A step-by-step Python programming learning resource, featuring beginner-friendly
 ## 📬 ارتباط و اطلاعات بیشتر | Contact & Information
 
 - GitHub: [@3INA3](https://github.com/3INA3)
+- YouTube: [@SAJINO_1](https://www.youtube.com/@SAJINO_1)
 - Email: [sajinosh369@gmail.com](mailto:sajinosh369@gmail.com)
 
 ---
